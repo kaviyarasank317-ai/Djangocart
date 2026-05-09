@@ -1,0 +1,95 @@
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" 
+     style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            box-shadow:0 4px 12px rgba(0,0,0,0.4);
+            padding:0.6rem 1rem; height:70px;">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold text-uppercase" href="{% url 'home' %}" 
+       style="font-size:1.4rem; letter-spacing:1.5px; color:#ffd700;
+              text-shadow:0 0 6px rgba(255,215,0,0.6);
+              display:flex; align-items:center;">
+      <i class="fa fa-cart-plus me-2" style="font-size:1.4rem;"></i> RkKart
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+            data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" 
+            aria-expanded="false" aria-label="Toggle navigation" 
+            style="border:none; outline:none;">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapse Content -->
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+      <!-- Search Bar -->
+      <form action="{% url 'search' %}" method="GET" class="d-flex mx-auto my-2 my-lg-0" style="width:360px;">
+        <div class="input-group">
+          <input type="text" name="q" value="{{ request.GET.q }}"
+                 class="form-control"
+                 placeholder="Search products..."
+                 style="border-radius:6px 0 0 6px; border:none; font-size:0.85rem; outline:none;">
+          <button type="submit" class="btn"
+                  style="background:#ffd700; color:#1a1a1a; border-radius:0 6px 6px 0;
+                         border:none; font-weight:700; padding:0 16px;">
+            <i class="fa fa-search"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- Nav Links -->
+      <div class="navbar-nav ms-auto" style="display:flex; align-items:center; gap:8px;">
+
+        <!-- Home -->
+        <a href="{% url 'home' %}" 
+           style="color:#f8f9fa; font-size:0.85rem; font-weight:500;
+                  padding:6px 12px; text-transform:uppercase; letter-spacing:1px;
+                  text-decoration:none; display:flex; align-items:center; gap:6px;">
+          <i class="fa fa-home"></i> Home
+        </a>
+
+        <!-- Collections -->
+        <a href="{% url 'collections' %}" 
+           style="color:#f8f9fa; font-size:0.85rem; font-weight:500;
+                  padding:6px 12px; text-transform:uppercase; letter-spacing:1px;
+                  text-decoration:none; display:flex; align-items:center; gap:6px;">
+          <i class="fa fa-cubes"></i> Collections
+        </a>
+
+        <!-- My Orders -->
+        <a href="{% url 'my_orders' %}" 
+           style="color:#f8f9fa; font-size:0.85rem; font-weight:500;
+                  padding:6px 12px; text-transform:uppercase; letter-spacing:1px;
+                  text-decoration:none; display:flex; align-items:center; gap:6px;">
+          <i class="fa fa-list-alt"></i> My Orders
+        </a>
+
+        <!-- Favourite -->
+        <a href="{% url 'favviewpage' %}" 
+           style="color:#ff4d4d; font-size:0.85rem; font-weight:500;
+                  padding:6px 12px; text-transform:uppercase; letter-spacing:1px;
+                  text-decoration:none; display:flex; align-items:center; gap:6px;">
+          <i class="fa fa-heart"></i> Favourite
+        </a>
+
+        <!-- Cart -->
+        <a href="{% url 'cart' %}" 
+           style="background:#ffd700; color:#1a1a1a; font-size:0.85rem; font-weight:600;
+                  letter-spacing:1px; text-transform:uppercase; text-decoration:none;
+                  padding:7px 16px; border-radius:6px; display:flex; align-items:center; gap:6px;
+                  box-shadow:0 2px 6px rgba(0,0,0,0.3);">
+          <i class="fa fa-shopping-cart"></i> Cart
+        </a>
+
+        <!-- Logout -->
+        <a href="{% url 'logout' %}" 
+           style="color:#ff4d4d; font-weight:600; font-size:0.85rem;
+                  padding:6px 12px; text-transform:uppercase; letter-spacing:1px;
+                  text-decoration:none; display:flex; align-items:center; gap:6px;">
+          <i class="fa fa-sign-out"></i> Logout
+        </a>
+
+      </div>
+    </div>
+  </div>
+</nav>

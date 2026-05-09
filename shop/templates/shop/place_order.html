@@ -1,0 +1,120 @@
+{% extends 'shop/layouts/main.html' %}
+{% load static %}
+{% block title %}Checkout | ShopKart{% endblock %}
+
+{% block content %}
+<style>
+  .checkout-section {
+    background: #faf9f6;
+    min-height: 600px;
+    padding: 48px 0 64px;
+    margin-top: 40px;
+  }
+  .section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a1a1a;
+    font-family: Georgia, serif;
+  }
+  .premium-divider {
+    border: none;
+    border-top: 1px solid #e8e5dc;
+    margin: 16px 0 28px;
+  }
+  .checkout-card {
+    background: #fff;
+    border: 1px solid #ece9e1;
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .order-summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0ede6;
+    font-size: 13px;
+    color: #333;
+  }
+  .order-summary-item:last-child { border-bottom: none; }
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .btn-place-order {
+    width: 100%;
+    height: 46px;
+    background: #2C2C2A;
+    color: #F1EFE8;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: opacity .15s;
+  }
+  .btn-place-order:hover { opacity: .85; }
+  .form-label { font-size: 13px; font-weight: 600; color: #555; }
+  .form-control:focus { border-color: #2C2C2A; box-shadow: none; }
+</style>
+
+<section class="checkout-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <h1 class="section-title">Checkout</h1>
+        <hr class="premium-divider">
+        {% include 'shop/inc/message.html' %}
+      </div>
+
+      <!-- Delivery Details Form -->
+      <div class="col-md-7 mb-4">
+        <div class="checkout-card">
+          <h5 class="mb-4" style="font-weight:700;">Delivery Details</h5>
+          <form method="POST" action="{% url 'place_order' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label">Full Address</label>
+              <textarea name="address" class="form-control" rows="3"
+                        placeholder="House No, Street, City, State, Pincode"
+                        required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Phone Number</label>
+              <input type="text" name="phone" class="form-control"
+                     placeholder="Enter your phone number"
+                     maxlength="15" required>
+            </div>
+            <button type="submit" class="btn-place-order">
+              <i class="fa fa-check-circle me-2"></i> Place Order
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="col-md-5 mb-4">
+        <div class="checkout-card">
+          <h5 class="mb-4" style="font-weight:700;">Order Summary</h5>
+          {% for item in cart %}
+          <div class="order-summary-item">
+            <span>{{ item.product.name }} x {{ item.product_qty }}</span>
+            <span>Rs. {{ item.total_cost|stringformat:'d' }}</span>
+          </div>
+          {% endfor %}
+          <div class="total-row">
+            <span>Total</span>
+            <span>Rs. {{ total|stringformat:'d' }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,183 @@
+{% extends 'shop/layouts/main.html' %}
+{% load static %}
+{% block title %}
+  Favourites | ShopKart
+{% endblock title %}
+{% block content %}
+
+<style>
+  .fav-section {
+    background: #faf9f6;
+    min-height: 600px;
+    padding: 48px 0 64px;
+    margin-top: 40px;
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a1a1a;
+    font-family: Georgia, serif;
+    margin-bottom: 0;
+  }
+  .premium-divider {
+    border: none;
+    border-top: 1px solid #e8e5dc;
+    margin: 16px 0 28px;
+  }
+
+  /* Table */
+  .fav-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #ece9e1;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .fav-table thead tr { background: #2C2C2A; }
+  .fav-table thead th {
+    padding: 14px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #D3D1C7;
+    border: none;
+  }
+  .fav-table tbody tr {
+    border-bottom: 1px solid #f0ede6;
+    transition: background .15s;
+  }
+  .fav-table tbody tr:last-child { border-bottom: none; }
+  .fav-table tbody tr:hover { background: #faf9f6; }
+  .fav-table td {
+    padding: 16px;
+    font-size: 13px;
+    color: #1a1a1a;
+    vertical-align: middle;
+    border: none;
+  }
+
+  /* Image */
+  .fav-img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    border: 1px solid #ece9e1;
+    background: #f3f1eb;
+  }
+
+  /* Product name */
+  .fav-product-name { font-weight: 600; color: #1a1a1a; font-size: 13px; }
+
+  /* Price */
+  .fav-price { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+  .fav-price span { font-size: 12px; font-weight: 400; color: #888; }
+
+  /* Remove button */
+  .btn-remove {
+    height: 34px;
+    background: transparent;
+    border: 1px solid #F7C1C1;
+    border-radius: 8px;
+    color: #A32D2D;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: background .15s, border-color .15s;
+    cursor: pointer;
+  }
+  .btn-remove:hover {
+    background: #FCEBEB;
+    border-color: #F09595;
+    color: #791F1F;
+    text-decoration: none;
+  }
+
+  /* Empty state */
+  .empty-fav {
+    text-align: center;
+    padding: 48px 0;
+    color: #bbb;
+    font-size: 13px;
+  }
+  .empty-fav svg { margin-bottom: 12px; opacity: .3; }
+</style>
+
+<section class="fav-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="section-eyebrow">ShopKart</div>
+        <h1 class="section-title">Favourites</h1>
+        <hr class="premium-divider">
+      </div>
+
+      <div class="col-12">
+        <table class="fav-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in fav %}
+            <tr>
+              <td>
+                {% if item.product.product_image %}
+                  <img src="{{ item.product.product_image.url }}" class="fav-img" alt="{{ item.product.name }}">
+                {% else %}
+                  <img src="{% static 'images/no-image.jpg' %}" class="fav-img" alt="No Image">
+                {% endif %}
+              </td>
+              <td><span class="fav-product-name">{{ item.product.name }}</span></td>
+              <td>
+                <span class="fav-price">
+                  <span>Rs. </span>{{ item.product.selling_price|stringformat:'d' }}
+                </span>
+              </td>
+              <td>
+                <a href="{% url 'remove_fav' item.id %}"
+                   onclick="return confirm('Remove this item from your favourites?')"
+                   class="btn-remove">
+                  <i class="fa fa-trash" style="font-size:11px;"></i> Remove
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="4">
+                <div class="empty-fav">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 40S6 28 6 16a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 12-18 24-18 24z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                  <p>No favourite items yet.</p>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock content %}
